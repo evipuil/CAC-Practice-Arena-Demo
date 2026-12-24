@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d2438">
+    <meta name="description" content="Typed-answer practice for the Commissioner's Academic Challenge.">
+    <title>CAC Practice Arena</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to practice</a>
+    <div class="page-glow page-glow-one" aria-hidden="true"></div>
+    <div class="page-glow page-glow-two" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="CAC Practice Arena home">
+            <span class="brand-mark" aria-hidden="true"><span>CAC</span></span>
+            <span class="brand-copy">
+                <strong>Practice Arena</strong>
+                <small>Commissioner’s Academic Challenge</small>
+            </span>
+        </a>
+        <div class="header-actions">
+            <span class="bank-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                {{ metadata.total }} ready questions
+            </span>
+            <a class="button button-ghost button-small mode-switch" href="/head-to-head">Head to head</a>
+            <button class="button button-ghost button-small" id="header-new-run" type="button" hidden>
+                New practice
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="welcome-view" id="welcome-view">
+            <div class="hero-copy">
+                <p class="eyebrow"><span></span> Original academic practice</p>
+                <h1>Train the recall.<br><em>Own the buzzer.</em></h1>
+                <p class="hero-lede">
+                    Focused, typed-answer practice built from original generated questions.
+                    No packet-derived items. No handouts. No recordings.
+                </p>
+
+                <div class="hero-stats" aria-label="Question bank summary">
+                    <div>
+                        <strong>{{ metadata.total }}</strong>
+                        <span>practice questions</span>
+                    </div>
+                    <div>
+                        <strong>{{ metadata.subjects | length }}</strong>
+                        <span>subject areas</span>
+                    </div>
+                    <div>
+                        <strong>±5</strong>
+                        <span>points per answer</span>
+                    </div>
+                </div>
+
+                <div class="feature-strip" aria-label="Practice features">
+                    <span><i>✓</i> Answer aliases</span>
+                    <span><i>Á</i> Accent-aware</span>
+                    <span><i>↗</i> Live scoreboard</span>
+                </div>
+
+                <div class="top-player-card champion-preview" data-top-player hidden>
+                    <span class="champion-crown" aria-hidden="true">♛</span>
+                    <span class="champion-copy">
+                        <span class="champion-label">Current top scorer</span>
+                        <strong data-top-name>Waiting for a score</strong>
+                        <small data-top-record></small>
+                    </span>
+                    <strong class="champion-score" data-top-score>0 pts</strong>
+                </div>
+            </div>
+
+            <div class="start-card-wrap">
+                <div class="start-card">
+                    <div class="card-heading">
+                        <span class="step-number">01</span>
+                        <div>
+                            <p class="kicker">Set up your round</p>
+                            <h2>Choose your practice mix</h2>
+                        </div>
+                    </div>
+
+                    <form id="start-form" novalidate>
+                        <label class="field-label" for="player-name">Player or team name</label>
+                        <input
+                            class="text-input"
+                            id="player-name"
+                            name="player_name"
+                            type="text"
+                            maxlength="24"
+                            autocomplete="nickname"
+                            placeholder="e.g. Team Orange"
+                            required
+                        >
+
+                        <div class="subject-heading">
+                            <span class="field-label">Subjects</span>
+                            <div class="subject-actions">
+                                <button type="button" id="select-all">All</button>
+                                <span aria-hidden="true">/</span>
+                                <button type="button" id="select-none">None</button>
+                            </div>
+                        </div>
+
+                        <div class="subject-grid" id="subject-grid">
+                            {% for subject in metadata.subjects %}
+                            <label class="subject-option subject-{{ subject.color }}">
+                                <input type="checkbox" name="subjects" value="{{ subject.code }}" checked>
+                                <span class="subject-check" aria-hidden="true">✓</span>
+                                <span class="subject-code">{{ subject.code }}</span>
+                                <span class="subject-name">{{ subject.name }}</span>
+                                <span class="subject-count">{{ subject.count }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+
+                        <p class="form-error" id="start-error" role="alert" hidden></p>
+                        <button class="button button-primary button-full" id="start-button" type="submit">
+                            <span>Start practice</span>
+                            <span class="button-arrow" aria-hidden="true">→</span>
+                        </button>
+                        <p class="leaderboard-note">Your score and question history carry across practice mixes.</p>
+                    </form>
+                </div>
+                <p class="archive-note">
+                    <span aria-hidden="true">⌁</span>
+                    Original generated bank · packet-derived questions excluded
+                </p>
+            </div>
+        </section>
+
+        <section class="game-view" id="game-view" hidden>
+            <div class="game-grid">
+                <aside class="score-rail" aria-label="Current score">
+                    <div class="player-card panel">
+                        <div class="player-avatar" id="player-avatar" aria-hidden="true">T</div>
+                        <div>
+                            <span>Practicing as</span>
+                            <strong id="player-display">Team</strong>
+                        </div>
+                    </div>
+
+                    <div class="score-card panel">
+                        <p class="panel-label">Current score</p>
+                        <div class="score-value" id="score-value">0</div>
+                        <div class="score-rule">
+                            <span><i class="plus">+5</i> correct</span>
+                            <span><i class="minus">−5</i> incorrect</span>
+                            <span><i class="pass">0</i> pass</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-grid">
+                        <div class="mini-stat panel">
+                            <span>Correct</span>
+                            <strong id="correct-count">0</strong>
+                        </div>
+                        <div class="mini-stat panel">
+                            <span>Incorrect</span>
+                            <strong id="incorrect-count">0</strong>
+                        </div>
+                        <div class="mini-stat panel">
+                            <span>Accuracy</span>
+                            <strong id="accuracy-value">0%</strong>
+                        </div>
+                        <div class="mini-stat panel">
+                            <span>Streak</span>
+                            <strong id="streak-value">0</strong>
+                        </div>
+                    </div>
+
+                    <button class="button button-ghost button-full" id="rail-new-run" type="button">
+                        New practice setup
+                    </button>
+                    <p class="save-note">
+                        <span aria-hidden="true">✓</span>
+                        Progress saves automatically on this browser for one year.
+                    </p>
+                </aside>
+
+                <section class="question-stage" aria-labelledby="question-heading">
+                    <div class="question-topline">
+                        <div class="question-meta">
+                            <span class="subject-badge" id="subject-badge">SCI</span>
+                            <span id="subject-name">Science</span>
+                            <span class="meta-divider" aria-hidden="true"></span>
+                            <span id="source-label">Archived practice</span>
+                        </div>
+                        <div class="reading-controls">
+                            <label for="reading-speed">Reveal</label>
+                            <select id="reading-speed" aria-label="Question reveal speed">
+                                <option value="500">Calm</option>
+                                <option value="310" selected>Match pace</option>
+                                <option value="175">Fast</option>
+                            </select>
+                            <button type="button" id="reveal-toggle">Reveal all</button>
+                        </div>
+                    </div>
+
+                    <div class="question-card panel">
+                        <div class="question-accent" id="question-accent" aria-hidden="true"></div>
+                        <p class="question-kicker" id="question-topic">Practice question</p>
+                        <h2 class="sr-only" id="question-heading">Current question</h2>
+                        <div class="question-text" id="question-text" aria-live="polite"></div>
+
+                        <div class="accent-notice" id="accent-notice" hidden>
+                            <span aria-hidden="true">Á</span>
+                            Answer in French or Spanish. Accent marks are required.
+                        </div>
+
+                        <form class="answer-form" id="answer-form" novalidate>
+                            <label for="answer-input">Type your answer</label>
+                            <div class="answer-row">
+                                <input
+                                    id="answer-input"
+                                    name="answer"
+                                    type="text"
+                                    maxlength="300"
+                                    autocomplete="off"
+                                    autocapitalize="sentences"
+                                    autocorrect="on"
+                                    spellcheck="false"
+                                    placeholder="Your answer…"
+                                    required
+                                >
+                                <button class="button button-primary" id="answer-button" type="submit">
+                                    Submit <span aria-hidden="true">↵</span>
+                                </button>
+                            </div>
+                            <div class="pass-action">
+                                <button class="pass-button" id="pass-button" type="button">
+                                    <span class="pass-icon" aria-hidden="true">↷</span>
+                                    <span>
+                                        <strong>Surrender / Pass</strong>
+                                        <small>Reveal the answer · no score change</small>
+                                    </span>
+                                </button>
+                            </div>
+                            <p class="keyboard-hint">
+                                Press Enter to submit. <span id="spelling-mode">Minor spelling errors are accepted.</span>
+                            </p>
+                            <p class="form-error" id="answer-error" role="alert" hidden></p>
+                        </form>
+
+                        <div class="feedback-card" id="feedback-card" role="status" aria-live="polite" hidden>
+                            <div class="feedback-icon" id="feedback-icon" aria-hidden="true">✓</div>
+                            <div class="feedback-copy">
+                                <p id="feedback-title">Correct <strong>+5</strong></p>
+                                <p id="feedback-answer"></p>
+                                <p class="accepted-line" id="accepted-line" hidden></p>
+                            </div>
+                            <button class="button button-primary" id="next-button" type="button">
+                                Next question <span aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="integrity-note">
+                        <span aria-hidden="true">◎</span>
+                        Questions needing handouts, images, or played recordings are excluded.
+                    </p>
+                </section>
+
+                <aside class="leaderboard panel" aria-labelledby="leaderboard-heading">
+                    <div class="leaderboard-heading">
+                        <div>
+                            <p class="panel-label">Practice room</p>
+                            <h2 id="leaderboard-heading">Scoreboard</h2>
+                        </div>
+                        <span class="live-pill"><i></i> live</span>
+                    </div>
+                    <div class="top-player-card" data-top-player hidden>
+                        <span class="champion-crown" aria-hidden="true">♛</span>
+                        <span class="champion-copy">
+                            <span class="champion-label">Top scorer</span>
+                            <strong data-top-name>Waiting for a score</strong>
+                            <small data-top-record></small>
+                        </span>
+                        <strong class="champion-score" data-top-score>0 pts</strong>
+                    </div>
+                    <ol class="leaderboard-list" id="leaderboard-list"></ol>
+                    <div class="leaderboard-empty" id="leaderboard-empty">
+                        Submit an answer to claim the first spot.
+                    </div>
+                    <p class="leaderboard-note">Cloud synced · ranked by score, then correct answers.</p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>CAC Practice Arena</span>
+        <span>Archive-inspired · independently generated practice</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

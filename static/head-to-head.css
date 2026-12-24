@@ -1,0 +1,197 @@
+.versus-page { min-height: 100vh; }
+
+.versus-main {
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 48px 0 72px;
+}
+
+.versus-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.versus-heading .eyebrow { margin-bottom: 10px; }
+
+.versus-heading h1 {
+    margin: 0;
+    color: var(--navy-900);
+    font-family: var(--font-serif);
+    font-size: clamp(38px, 5vw, 62px);
+    letter-spacing: -0.045em;
+    line-height: 1;
+}
+
+.versus-scoreboard {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.player-score {
+    position: relative;
+    display: grid;
+    min-height: 156px;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-lg);
+    padding: 23px 27px;
+    color: white;
+    cursor: pointer;
+    text-align: left;
+    box-shadow: var(--shadow-md);
+    transition: transform 150ms ease, opacity 150ms ease, box-shadow 150ms ease;
+}
+
+.player-score::after {
+    position: absolute;
+    right: -55px;
+    bottom: -75px;
+    width: 170px;
+    height: 170px;
+    border: 28px solid rgba(255, 255, 255, 0.06);
+    border-radius: 50%;
+    content: "";
+}
+
+.player-one { background: linear-gradient(140deg, #183b58, #0d2438); }
+.player-two { background: linear-gradient(140deg, #126f69, #0b4648); }
+
+.player-score:hover:not(:disabled) { transform: translateY(-2px); }
+.player-score:disabled { cursor: default; opacity: 0.42; }
+.player-score.buzzed { opacity: 1; transform: translateY(-3px); box-shadow: 0 22px 44px rgba(8, 24, 38, 0.25); }
+.player-score.passed { opacity: 0.32; }
+
+.player-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 850;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.player-name i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+
+.player-score strong {
+    z-index: 1;
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    font-family: var(--font-serif);
+    font-size: 64px;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    line-height: 1;
+}
+
+.key-guide { align-self: end; color: #b7c5cc; font-size: 12px; font-weight: 700; }
+.key-guide b { margin: 0 6px; color: #718895; }
+kbd { min-width: 27px; border: 1px solid rgba(255,255,255,.25); border-radius: 6px; padding: 3px 7px; background: rgba(255,255,255,.09); color: white; font: inherit; text-align: center; }
+
+.versus-mark {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: 45px;
+    height: 45px;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    border: 5px solid var(--paper);
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--navy-900);
+    font-family: var(--font-serif);
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.versus-question {
+    position: relative;
+    min-height: 390px;
+    overflow: hidden;
+    padding: clamp(28px, 4vw, 50px);
+}
+
+.versus-question .question-topline { margin-bottom: 24px; }
+.bank-count { color: var(--muted); font-size: 10px; font-weight: 750; text-transform: uppercase; }
+.versus-question .question-kicker { margin: 0 0 18px; }
+
+.question-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    min-height: 112px;
+    margin: 0;
+    color: var(--navy-900);
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: 520;
+    letter-spacing: -0.025em;
+    line-height: 1.35;
+}
+
+.waiting-state {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 38px;
+    border-top: 1px solid #e2e5e1;
+    padding-top: 24px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.pulse-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 0 rgba(29,143,131,.32); animation: versus-pulse 1.6s infinite; }
+@keyframes versus-pulse { 70% { box-shadow: 0 0 0 9px rgba(29,143,131,0); } 100% { box-shadow: 0 0 0 0 rgba(29,143,131,0); } }
+
+.versus-answer-form { position: relative; z-index: 2; margin-top: 34px; border-top: 1px solid #e2e5e1; padding-top: 23px; }
+.versus-answer-form > label { display: flex; justify-content: space-between; margin-bottom: 9px; color: var(--navy-800); font-size: 11px; font-weight: 850; letter-spacing: .05em; text-transform: uppercase; }
+.versus-answer-form > label span { color: var(--muted); font-size: 9px; }
+
+.versus-feedback {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 32px;
+    border: 1px solid #bfe2d2;
+    border-radius: 15px;
+    padding: 16px 18px;
+    background: var(--green-soft);
+}
+
+.versus-feedback.incorrect { border-color: #efc9c3; background: var(--red-soft); }
+.versus-feedback div { display: grid; gap: 4px; }
+.versus-feedback strong { color: var(--green); font-size: 14px; }
+.versus-feedback.incorrect strong { color: var(--red); }
+.versus-feedback span { color: var(--navy-800); font-size: 12px; }
+
+.versus-rules { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin: 18px 0 0; color: var(--muted); font-size: 10px; font-weight: 750; text-transform: uppercase; }
+.versus-rules b { color: var(--navy-900); }
+
+@media (max-width: 700px) {
+    .versus-main { width: min(100% - 28px, 1120px); padding-top: 30px; }
+    .versus-heading { align-items: flex-start; flex-direction: column; }
+    .versus-scoreboard { gap: 9px; }
+    .player-score { min-height: 145px; grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; padding: 18px; }
+    .player-score strong { grid-column: 1; grid-row: 2; align-self: center; font-size: 50px; }
+    .key-guide { font-size: 9px; }
+    .versus-question { padding: 30px 20px 24px; }
+    .question-copy { min-height: 150px; font-size: 25px; }
+    .versus-feedback { align-items: stretch; flex-direction: column; }
+    .versus-feedback .button { width: 100%; }
+}

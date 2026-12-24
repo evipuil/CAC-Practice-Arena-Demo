@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d2438">
+    <meta name="description" content="Two-player buzzer practice for the Commissioner’s Academic Challenge.">
+    <title>Head to Head · CAC Practice Arena</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/head-to-head.css">
+    <script defer src="/static/head-to-head.js"></script>
+</head>
+<body class="versus-page">
+    <a class="skip-link" href="#main-content">Skip to the match</a>
+    <div class="page-glow page-glow-one" aria-hidden="true"></div>
+    <div class="page-glow page-glow-two" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="CAC Practice Arena single-player practice">
+            <span class="brand-mark" aria-hidden="true"><span>CAC</span></span>
+            <span class="brand-copy">
+                <strong>Practice Arena</strong>
+                <small>Commissioner’s Academic Challenge</small>
+            </span>
+        </a>
+        <div class="header-actions">
+            <span class="bank-status"><span class="status-dot" aria-hidden="true"></span>{{ metadata.total }} ready questions</span>
+            <a class="button button-ghost button-small mode-switch" href="/">Single player</a>
+        </div>
+    </header>
+
+    <main class="versus-main" id="main-content">
+        <section class="versus-heading">
+            <div>
+                <p class="eyebrow"><span></span> Head to head</p>
+                <h1>First buzz gets the floor.</h1>
+            </div>
+            <button class="button button-ghost button-small" id="reset-match" type="button">Reset match</button>
+        </section>
+
+        <section class="versus-scoreboard" aria-label="Match scoreboard">
+            <button class="player-score player-one" id="player-one" type="button" aria-label="Player 1: press A to buzz or Q to pass">
+                <span class="player-name"><i></i>Player 1</span>
+                <strong id="score-one">0</strong>
+                <span class="key-guide"><kbd>A</kbd> buzz <b>·</b> <kbd>Q</kbd> pass</span>
+            </button>
+            <span class="versus-mark" aria-hidden="true">VS</span>
+            <button class="player-score player-two" id="player-two" type="button" aria-label="Player 2: press L to buzz or P to pass">
+                <span class="player-name"><i></i>Player 2</span>
+                <strong id="score-two">0</strong>
+                <span class="key-guide"><kbd>L</kbd> buzz <b>·</b> <kbd>P</kbd> pass</span>
+            </button>
+        </section>
+
+        <section class="versus-question panel">
+            <div class="question-topline">
+                <div class="question-meta">
+                    <span class="subject-badge" id="subject-badge">SCI</span>
+                    <span id="subject-name">Science</span>
+                    <span class="meta-divider" aria-hidden="true"></span>
+                    <span id="question-number">Question 1</span>
+                </div>
+                <span class="bank-count" id="bank-count">{{ metadata.total }}-question bank</span>
+            </div>
+            <div class="question-accent" id="question-accent" aria-hidden="true"></div>
+            <p class="question-kicker" id="question-topic">Practice question</p>
+            <h2 class="question-copy" id="question-text">Loading question…</h2>
+
+            <div class="waiting-state" id="waiting-state" role="status">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span id="waiting-copy">Waiting for a buzz…</span>
+            </div>
+
+            <form class="versus-answer-form" id="answer-form" hidden>
+                <label for="answer-input"><strong id="answering-player">Player 1</strong> answers <span>Opponent locked out</span></label>
+                <div class="answer-row">
+                    <input id="answer-input" type="text" maxlength="300" autocomplete="off" placeholder="Type the answer…" required>
+                    <button class="button button-primary" id="answer-button" type="submit">Submit answer</button>
+                </div>
+                <p class="form-error" id="answer-error" role="alert" hidden></p>
+            </form>
+
+            <div class="versus-feedback" id="feedback" role="status" hidden>
+                <div>
+                    <strong id="feedback-title">Correct +5</strong>
+                    <span id="feedback-answer"></span>
+                </div>
+                <button class="button button-primary" id="next-question" type="button">Next question →</button>
+            </div>
+        </section>
+
+        <p class="versus-rules"><b>Scoring</b><span>Correct +5</span><span>Incorrect −5</span><span>Q / P to pass</span><span>Only the first buzz can answer</span></p>
+    </main>
+
+    <footer class="site-footer">
+        <span>CAC Practice Arena</span>
+        <span>Same {{ metadata.total }}-question bank · two-player mode</span>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
